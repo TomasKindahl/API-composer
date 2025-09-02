@@ -1,0 +1,9 @@
+services:
+  webclient:
+    build: ../API-writer-py
+    depends_on:
+      - webserver
+  webserver:
+    build: ../flask-API
+    ports:
+      - "8001:5070"
