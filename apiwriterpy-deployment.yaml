@@ -1,0 +1,21 @@
+# apiwriterpy-deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apiwriterpy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: apiwriterpy
+  template:
+    metadata:
+      labels:
+        app: apiwriterpy
+    spec:
+      containers:
+        - name: apiwriterpy
+          image: docker.io/rursus/apiwriterpy:latest
+          env:
+            - name: API_URL
+              value: "http://flaskapi:5000"
